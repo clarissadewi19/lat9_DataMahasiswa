@@ -22,34 +22,51 @@ public class FormMahasiswa extends javax.swing.JFrame {
     /**
      * Creates new form FormMahasiswa
      */
-    
+
     private void tampilData() {
-    tableModel.setRowCount(0); // Bersihkan baris lama
-    int no = 1;
-    double totalIpk = 0;
+        tableModel.setRowCount(0);
 
-    for (Mahasiswa m : daftarMahasiswa) {
-        Object[] baris = {
-            no++, m.getNim(), m.getNama(), m.getProdi(), String.format("%.2f", m.getIpk())
-        };
-        tableModel.addRow(baris);
-        totalIpk += m.getIpk();
-    }
+        int no = 1;
+        double totalIpk = 0;
 
-    int jumlah = daftarMahasiswa.size();
-    double rata = (jumlah == 0) ? 0.0 : (totalIpk / jumlah);
-    lblJumlah.setText(jumlah + " Mahasiswa");
-    lblRataIpk.setText(String.format("%.2f", rata));
-}
-    
+        for (Mahasiswa m : daftarMahasiswa) {
+            Object[] baris = {
+                no++,
+                m.getNim(),
+                m.getNama(),
+                m.getProdi(),
+                String.format("%.2f", m.getIpk()),
+                m.getPredikat()
+            };
+
+            tableModel.addRow(baris);
+            totalIpk += m.getIpk();
+        }
+
+        int jumlah = daftarMahasiswa.size();
+
+        double rata = (jumlah == 0) ? 0.0 : totalIpk / jumlah;
+
+        lblJumlah.setText(jumlah + " Mahasiswa");
+        lblRataIpk.setText(String.format("%.2f", rata));
+    }    
     public FormMahasiswa() {
         initComponents();
-        String[] kolom = {"No", "NIM", "Nama Mahasiswa", "Program Studi", "IPK"};
+  
+        String[] kolom = {
+            "No",
+            "NIM",
+            "Nama Mahasiswa",
+            "Program Studi",
+            "IPK",
+            "Predikat"
+        };
+
         tableModel = new DefaultTableModel(kolom, 0);
         tblMahasiswa.setModel(tableModel);
+
         tampilData();
     }
-
     private void resetForm() {
         txtNim.setText("");
         txtNama.setText("");
@@ -161,37 +178,40 @@ public class FormMahasiswa extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel4)
-                    .addComponent(jLabel2)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel6)
-                        .addGap(18, 18, 18)
-                        .addComponent(cmbProdi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(41, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(jScrollPane2)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addComponent(lblJumlah))
-                        .addGap(152, 152, 152)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblRataIpk)
-                            .addComponent(jLabel3)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnTambah)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jLabel5)
+                                .addComponent(jLabel4)
+                                .addComponent(jLabel2)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabel6)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(cmbProdi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jLabel1)
+                                        .addComponent(lblJumlah))
+                                    .addGap(152, 152, 152)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(lblRataIpk)
+                                        .addComponent(jLabel3)))
+                                .addComponent(txtNama, javax.swing.GroupLayout.DEFAULT_SIZE, 348, Short.MAX_VALUE)
+                                .addComponent(txtNim)
+                                .addComponent(txtIpk))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnTambah, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnUbah, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(18, 18, 18)
-                        .addComponent(btnUbah)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnHapus)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnReset))
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(txtIpk)
-                    .addComponent(txtNama)
-                    .addComponent(txtNim))
-                .addContainerGap(33, Short.MAX_VALUE))
+                        .addComponent(btnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(40, 40, 40))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -220,7 +240,7 @@ public class FormMahasiswa extends javax.swing.JFrame {
                     .addComponent(btnReset))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(30, 30, 30)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(jLabel3))
@@ -228,7 +248,7 @@ public class FormMahasiswa extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblJumlah)
                     .addComponent(lblRataIpk))
-                .addContainerGap(19, Short.MAX_VALUE))
+                .addContainerGap(7, Short.MAX_VALUE))
         );
 
         pack();
@@ -240,6 +260,21 @@ public class FormMahasiswa extends javax.swing.JFrame {
                JOptionPane.showMessageDialog(this, "Pilih baris mahasiswa di tabel terlebih dahulu!");
                return;
        }
+        
+        String nim = txtNim.getText().trim();
+
+    for (int i = 0; i < daftarMahasiswa.size(); i++) {
+        if (i != selectedIndex
+                && daftarMahasiswa.get(i).getNim().equals(nim)) {
+
+            JOptionPane.showMessageDialog(this,
+                "NIM sudah digunakan mahasiswa lain!",
+                "NIM Duplikat",
+                JOptionPane.WARNING_MESSAGE);
+
+            return;
+        }
+    }
        try {
            double ipk = Double.parseDouble(txtIpk.getText().trim());
            if (ipk < 0.0 || ipk > 4.0) {
@@ -247,7 +282,7 @@ public class FormMahasiswa extends javax.swing.JFrame {
                return;
            }
            Mahasiswa m = daftarMahasiswa.get(selectedIndex);
-           m.setNim(txtNim.getText().trim());
+           m.setNim(nim);
            m.setNama(txtNama.getText().trim());
            m.setProdi(String.valueOf(cmbProdi.getSelectedItem()));
            m.setIpk(ipk);
@@ -300,29 +335,49 @@ public class FormMahasiswa extends javax.swing.JFrame {
 
     private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
         // TODO add your handling code here:
-        String nim   = txtNim.getText().trim();
-        String nama  = txtNama.getText().trim();
+        String nim = txtNim.getText().trim();
+        String nama = txtNama.getText().trim();
         String prodi = String.valueOf(cmbProdi.getSelectedItem());
 
         if (nim.isEmpty() || nama.isEmpty() || txtIpk.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "NIM, Nama, dan IPK wajib diisi!",
-                "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                "NIM, Nama, dan IPK wajib diisi!",
+                "Peringatan",
+                JOptionPane.WARNING_MESSAGE);
             return;
+        }
+
+        for (Mahasiswa m : daftarMahasiswa) {
+            if (m.getNim().equals(nim)) {
+                JOptionPane.showMessageDialog(this,
+                    "NIM sudah terdaftar! Gunakan NIM yang berbeda.",
+                    "NIM Duplikat",
+                    JOptionPane.WARNING_MESSAGE);
+                return;
+            }
         }
 
         try {
             double ipk = Double.parseDouble(txtIpk.getText().trim());
+
             if (ipk < 0.0 || ipk > 4.0) {
-                JOptionPane.showMessageDialog(this, "IPK harus berada di rentang 0.00 - 4.00!",
-                    "IPK Tidak Valid", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this,
+                    "IPK harus berada di rentang 0.00 - 4.00!",
+                    "IPK Tidak Valid",
+                    JOptionPane.WARNING_MESSAGE);
                 return;
             }
+
             daftarMahasiswa.add(new Mahasiswa(nim, nama, prodi, ipk));
+
             tampilData();
             resetForm();
+
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Format IPK harus angka desimal (contoh: 3.75)!",
-                "Input Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                "Format IPK harus angka desimal (contoh: 3.75)!",
+                "Input Error",
+                JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnTambahActionPerformed
 
